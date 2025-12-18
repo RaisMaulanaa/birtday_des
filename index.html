@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Letter for You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff8fa3;
+            --primary-dark: #ff4d6d;
+            --bg-soft: #fff5f7;
+            --glass: rgba(255, 255, 255, 0.85);
+            --shadow: 0 20px 40px rgba(255, 143, 163, 0.2);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg-soft);
+            font-family: 'Quicksand', sans-serif;
+            color: #4a4a4a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Dekorasi Melayang */
+        .floating-decor {
+            position: fixed;
+            z-index: 0;
+            opacity: 0.5;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none; /* Supaya tidak menghalangi klik */
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* PAGE SYSTEM */
+        .page {
+            display: none;
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+            z-index: 10;
+        }
+        .active { display: block; animation: fadeIn 0.6s ease-out; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* CARD */
+        .card-box {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 35px 25px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; color: var(--primary-dark); font-size: 2.5rem; margin: 0 0 10px; }
+        h2 { font-family: 'Dancing Script', cursive; color: var(--primary-dark); font-size: 1.8rem; }
+
+        /* BUTTON */
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+            transition: 0.3s;
+            margin-top: 15px;
+            width: auto;
+        }
+        .btn:active { transform: scale(0.95); }
+        .btn-secondary { background: #ccc; box-shadow: none; }
+
+        /* ENVELOPE */
+        .envelope-wrapper {
+            margin: 30px 0;
+            cursor: pointer;
+            transition: 0.4s;
+            display: inline-block;
+        }
+        .envelope-wrapper:hover { transform: scale(1.1) rotate(5deg); }
+        .envelope { width: 120px; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1)); }
+
+        /* PAPER */
+        .paper {
+            background: #fffcf2;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: left;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            border-left: 5px solid var(--primary);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.02);
+            margin-bottom: 20px;
+            min-height: 150px; /* Menghindari layout bergeser */
+            white-space: pre-line; /* Menjaga format baris baru */
+        }
+
+        /* GRID MOOD */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .mood {
+            background: white;
+            padding: 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            cursor: pointer;
+            border: 1px solid var(--primary);
+            transition: 0.3s;
+        }
+        .mood:hover { background: var(--primary); color: white; transform: translateY(-3px); }
+
+        /* MODAL */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 100;
+        }
+        .modal-box {
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            max-width: 360px;
+            width: 100%;
+            animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes pop { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="floating-decor" style="top: 10%; left: 10%; font-size: 30px;">🌸</div>
+    <div class="floating-decor" style="bottom: 15%; right: 10%; font-size: 40px;">✨</div>
+    <div class="floating-decor" style="top: 20%; right: 15%; font-size: 25px;">💗</div>
+
+    <div class="page active" id="p1">
+        <div class="card-box">
+            <h1>Happy Birthday! 🎂</h1>
+            <p>Klik tombol di bawah untuk melihat pesan dariku.</p>
+            <button class="btn" onclick="go(2)">Lanjut</button>
+        </div>
+    </div>
+
+    <div class="page" id="p2">
+        <div class="card-box">
+            <h2>You got a letter!</h2>
+            <div class="envelope-wrapper" onclick="openLetter()">
+                <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png" class="envelope" alt="Envelope">
+                <p style="font-size: 0.8rem; color: #888; margin-top: 10px;">Tap to open</p>
+            </div>
+            <br>
+            <button class="btn btn-secondary" onclick="go(1)">Kembali</button>
+        </div>
+    </div>
+
+    <div class="page" id="p3">
+        <div class="card-box">
+            <div class="paper" id="mainLetter"></div>
+            <p style="font-weight: 600; margin-top: 20px; color: var(--primary-dark);">Need more?</p>
+            <div class="grid">
+                <div class="mood" onclick="extra('thanks')">💌 Thanks</div>
+                <div class="mood" onclick="extra('sorry')">🥺 Sorry</div>
+                <div class="mood" onclick="extra('happy')">✨ Happy</div>
+                <div class="mood" onclick="extra('sad')">😔 Sad</div>
+            </div>
+            <button class="btn" style="width: 100%; margin-top: 25px;" onclick="location.reload()">Selesai</button>
+        </div>
+    </div>
+
+    <div class="modal" id="modal" onclick="closeExtra()">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <div class="paper" id="extraLetter" style="border-left-color: gold; min-height: 100px;"></div>
+            <button class="btn" style="width: 100%;" onclick="closeExtra()">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+        // Data Pesan
+        const mainText = `hai selamat ulang tahun! doa terbaik untukmu. maaf ya hari ini ngga bisa rayakan langsung depan kamu, tapi segenap hati mengucapkan selamat bertambah usia semoga hal baik selalu beriringan sama kamu, semoga semesta senantiasa berpihak sama kamu, semoga jalan yang dilaluin buat mencapai masa depan yang di permudahkan ditahun tahun selanjutnyaa, keep grow okei aku bakalan selalu bangga atas setiap proses yang sudah kamu laluin sejauh apapun itu. i will always support u from rai🎈\n\nuntuk segala yang dibalas dan tak berbalas, semoga yang baik kembali ke kamu lagi, dan yang buruk tersimpan di ruang hati paling ikhlas.\n\nTerima kasih sudah bertahan sampai sejauh ini. Kamu hebat, kamu kuat. and the last one "semoga hidup kamu selalu di kelilingi hal baik, i always pray for u"`;
+
+        const extraText = {
+            thanks: "sebelumn tahun ini berakhir, aku mauu berterimakasih sama kamu udah mau jadi part terbaik di tahun ini, makasih udah mau maafin segala macam hal yang dimana itu hal kecil ataupun besar, harapanku sendiri semogaa tahun berikutnya kamu tetep ada bareng bareng sama aku terus, aku gamau ngulangin kehilangan hal berharga itu lagi... ❤️",
+            sorry: "Aku mau minta maaf atas kurangnya banyak hal ditahun ini. yang dimana itu hal kecil yang berulang kali selalu aku ulangin terus menerus atau juga hal besar yang pernah terjadi ditahun ini. aku mau minta maaf sebesar besarnya sama kamu dan aku juga disini selalu usahain merubah suatu hal yang tidak kamu suka dan tidak melakukan kesalahan besar lagi biar kamu merasa nyaman dan amann... trust me 🙏",
+            happy: 'Bahagia aku tu sederhana tau "KETIKA KAMU SENENG YA AKU SENENG". Misalnya ketika kamu bilang "aku mau cerita deh" apapun yang kamu ceritain itu mau sepele atau ngga itu buat aku merasa seneng tau kaya aku jadi tau kalo kamu lagi kenapa atau apa, terus juga kalo kamu bilang "aku pengen beli makanan/minuman ini deh" jadi aku tau kamu lagi pengen apa dan ketika kamu terima itu kamu pasti bakalan seneng kan kann. jujur aku ga pernah merasa repot ketika kamu minta ini itu itu malahan jadi part yang menyenangkan buat aku, jadi repotin aja aku terus yaa ✨',
+            sad: "Mungkin aku bukan cowo yang sempurna dan mungkin bisa juga aku bukan yang emang tipe kamu/yang kamu mau. tapi aku bakalan jadi cowo yang bakalan usahain kamu dengan all out effort aku buat berusaha buat kamu seneng seneng dan senenggg. trust me i will give my best effort for u luv 🕊️"
+        };
+
+        let typingTimer; // Untuk menangani bug double typing
+
+        function go(n) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('p' + n).classList.add('active');
+        }
+
+        function openLetter() {
+            go(3);
+            typeText(mainText, 'mainLetter');
+            spawnHearts();
+        }
+
+        function typeText(text, id) {
+            const el = document.getElementById(id);
+            el.innerHTML = '';
+            clearInterval(typingTimer); // Stop typing sebelumnya jika ada
+            
+            let i = 0;
+            typingTimer = setInterval(() => {
+                if (i < text.length) {
+                    el.innerHTML += text[i] === '\n' ? '<br>' : text[i];
+                    i++;
+                } else {
+                    clearInterval(typingTimer);
+                }
+            }, 30);
+        }
+
+        function extra(type) {
+            document.getElementById('modal').style.display = 'flex';
+            typeText(extraText[type], 'extraLetter');
+        }
+
+        function closeExtra() {
+            document.getElementById('modal').style.display = 'none';
+            clearInterval(typingTimer); // Stop typing saat modal tutup
+        }
+
+        function spawnHearts() {
+            for (let i = 0; i < 25; i++) {
+                setTimeout(() => {
+                    const h = document.createElement('div');
+                    h.innerHTML = ['❤️','💖','💗','🌸'][Math.floor(Math.random() * 4)];
+                    h.style.cssText = `
+                        position: fixed;
+                        left: ${Math.random() * 100}vw;
+                        top: 100vh;
+                        font-size: ${Math.random() * 20 + 15}px;
+                        z-index: 999;
+                        pointer-events: none;
+                    `;
+                    document.body.appendChild(h);
+
+                    h.animate([
+                        { transform: 'translateY(0) rotate(0)', opacity: 1 },
+                        { transform: `translateY(-110vh) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                    ], {
+                        duration: Math.random() * 3000 + 3000,
+                        easing: 'ease-out'
+                    }).onfinish = () => h.remove();
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
